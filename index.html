@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>L'Atelier Titane® — Poêle en Titane Pur | Sans PFAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#fff;--bg2:#fafafa;--dark:#111;--gold:#b8963e;--gold2:#d4a94c;--red:#c0392b;--green:#1a7a4c;--blue:#1a5276;--border:#e8e8e8;--text:#333;--muted:#888}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* ===== ANNOUNCEMENT ===== */
+.announce{background:var(--dark);color:#fff;padding:11px 0;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;overflow:hidden;white-space:nowrap;position:relative}
+.announce-inner{display:inline-block;animation:marquee 25s linear infinite}
+@keyframes marquee{0%{transform:translateX(100vw)}100%{transform:translateX(-100%)}}
+
+/* ===== HEADER ===== */
+header{background:#fff;border-bottom:1px solid var(--border);padding:0 40px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);background:rgba(255,255,255,0.95)}
+.logo{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;letter-spacing:-0.5px}
+.logo i{font-style:italic;color:var(--gold)}
+nav{display:flex;gap:28px}
+nav a{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;transition:color 0.2s}
+nav a:hover{color:var(--dark)}
+.cart-btn{position:relative;background:none;border:none;cursor:pointer;font-size:20px}
+
+/* ===== HERO ===== */
+.hero{max-width:1240px;margin:0 auto;padding:40px 20px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.gallery{position:sticky;top:80px;align-self:start}
+.gallery .main-wrap{position:relative;border-radius:16px;overflow:hidden;background:#f0f0f0;aspect-ratio:1}
+.gallery .main-wrap img{width:100%;height:100%;object-fit:cover;transition:opacity 0.3s}
+.gallery .badge-sale{position:absolute;top:16px;left:16px;background:var(--red);color:#fff;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:700;z-index:2;letter-spacing:0.03em}
+.gallery .play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.2);opacity:0;transition:opacity 0.3s;cursor:pointer}
+.gallery .play-overlay.show{opacity:1}
+.gallery .play-btn{width:64px;height:64px;background:rgba(255,255,255,0.95);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,0.2)}
+.gallery .play-btn::after{content:'';border:solid var(--dark);border-width:0 0 10px 18px;border-color:transparent transparent transparent var(--dark);margin-left:4px}
+.gallery .thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
+.gallery .thumbs img{aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:pointer;border:2.5px solid transparent;transition:all 0.2s;opacity:0.7}
+.gallery .thumbs img:hover,.gallery .thumbs img.active{border-color:var(--dark);opacity:1}
+
+/* ===== PRODUCT INFO ===== */
+.info .stars{font-size:15px;color:var(--gold2);margin-bottom:2px}
+.info .stars .n{font-size:13px;color:var(--muted);margin-left:6px}
+.info h1{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;line-height:1.2;margin:6px 0 4px}
+.info .sub{font-size:14px;color:var(--muted);margin-bottom:12px}
+.stock{color:var(--red);font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;margin:10px 0}
+.stock::before{content:'';width:8px;height:8px;background:var(--red);border-radius:50%;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* OFFERS */
+.section-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--dark);margin:16px 0 8px}
+.offer{width:100%;padding:14px 16px;border:2px solid var(--border);border-radius:12px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:all 0.2s;background:#fff;font-size:14px;text-align:left}
+.offer:hover,.offer.on{border-color:var(--dark);background:var(--bg2)}
+.offer .left{display:flex;align-items:center;gap:10px}
+.offer .radio{width:18px;height:18px;border-radius:50%;border:2px solid #ccc;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.offer.on .radio{border-color:var(--dark);background:var(--dark)}
+.offer.on .radio::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
+.offer .tag{padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700}
+.offer .tag.best{background:#e8f5e9;color:var(--green)}
+.offer .tag.save{background:#fff3e0;color:#e65100}
+.offer .price{font-weight:700;font-size:15px}
+
+/* SIZE */
+.size-row{display:flex;gap:8px;margin:12px 0}
+.size-btn{padding:10px 22px;border:2px solid var(--border);border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;background:#fff}
+.size-btn:hover,.size-btn.on{border-color:var(--dark);background:var(--dark);color:#fff}
+
+/* PRICE */
+.price-row{display:flex;align-items:baseline;gap:10px;margin:16px 0 4px}
+.price-row .now{font-size:34px;font-weight:800;letter-spacing:-1px}
+.price-row .was{font-size:18px;color:var(--muted);text-decoration:line-through}
+.price-row .pct{font-size:12px;font-weight:700;color:var(--green);background:#e8f5e9;padding:3px 8px;border-radius:4px}
+
+/* CTA */
+.cta{width:100%;padding:18px;background:var(--dark);color:#fff;border:none;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer;letter-spacing:0.03em;transition:all 0.2s;margin:12px 0}
+.cta:hover{background:#222;transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,0.15)}
+
+/* TRUST */
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0;text-align:center}
+.trust-grid div{font-size:11px;color:var(--muted);line-height:1.3}
+.trust-grid .ico{font-size:22px;display:block;margin-bottom:4px}
+
+/* REVIEW CARD */
+.review-card{background:var(--bg2);border-radius:14px;padding:18px;margin:16px 0;border:1px solid var(--border);position:relative}
+.review-card .q{font-size:14px;font-style:italic;color:#555;line-height:1.5;margin-bottom:8px}
+.review-card .a{font-size:13px;font-weight:600}
+.review-card .stars{color:var(--gold2);font-size:13px}
+
+/* ===== SECTIONS ===== */
+section{max-width:1000px;margin:0 auto;padding:50px 20px}
+section h2{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;text-align:center;margin-bottom:8px}
+section h2 i{color:var(--gold);font-style:italic}
+section .lead{text-align:center;max-width:650px;margin:0 auto 28px;font-size:15px;color:#555}
+
+/* FADE IN */
+.fade{opacity:0;transform:translateY(20px);transition:all 0.6s ease}
+.fade.visible{opacity:1;transform:translateY(0)}
+
+/* ===== VIDEO SECTION ===== */
+.video-section{background:var(--dark);border-radius:20px;overflow:hidden;position:relative;aspect-ratio:16/9;max-width:800px;margin:0 auto;cursor:pointer}
+.video-section img{width:100%;height:100%;object-fit:cover;opacity:0.8}
+.video-section .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.video-section .play-circle{width:80px;height:80px;background:rgba(255,255,255,0.95);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,0.3);transition:transform 0.3s}
+.video-section:hover .play-circle{transform:scale(1.1)}
+.video-section .play-circle::after{content:'';border:solid var(--dark);border-width:0 0 14px 24px;border-color:transparent transparent transparent var(--dark);margin-left:4px}
+.video-section .play-text{color:#fff;font-size:14px;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,0.5)}
+
+/* ===== HEALTH/SCIENCE ===== */
+.science{background:linear-gradient(135deg,#f8f9fa,#e8f4f8);border-radius:16px;padding:32px;margin:20px 0}
+.science h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:16px;color:var(--dark)}
+.science .stat{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid rgba(0,0,0,0.06)}
+.science .stat:last-child{border:none}
+.science .stat .num{font-size:28px;font-weight:800;color:var(--red);min-width:60px}
+.science .stat .txt{font-size:14px;color:#555;line-height:1.5}
+.science .stat .txt strong{color:var(--dark)}
+.science .sources{margin-top:16px;font-size:12px;color:var(--muted)}
+
+/* ===== COMPARISON ===== */
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.comp{padding:24px;border-radius:14px}
+.comp.bad{background:#fff5f5;border:1.5px solid #fecaca}
+.comp.good{background:#f0fdf4;border:1.5px solid #bbf7d0}
+.comp h3{font-size:16px;font-weight:700;margin-bottom:12px}
+.comp.bad h3{color:var(--red)}
+.comp.good h3{color:var(--green)}
+.comp li{padding:6px 0;font-size:13px;color:#555;list-style:none}
+.comp.bad li::before{content:'✕ ';color:var(--red);font-weight:700}
+.comp.good li::before{content:'✓ ';color:var(--green);font-weight:700}
+
+/* ===== FEATURES ===== */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{padding:24px 16px;text-align:center;border:1px solid var(--border);border-radius:14px;transition:all 0.3s}
+.feat:hover{border-color:var(--gold);box-shadow:0 4px 16px rgba(184,150,62,0.1)}
+.feat .ico{font-size:36px;margin-bottom:10px}
+.feat h4{font-size:14px;font-weight:700;margin-bottom:4px}
+.feat p{font-size:12px;color:var(--muted)}
+
+/* ===== LAYERS ===== */
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.layer{padding:20px}
+.layer .n{font-size:40px;font-weight:900;color:var(--gold);line-height:1}
+.layer h4{font-size:15px;font-weight:700;margin:6px 0 4px}
+.layer p{font-size:12px;color:var(--muted)}
+
+/* ===== FULL IMG ===== */
+.full-img{border-radius:14px;margin:20px 0;width:100%}
+
+/* ===== REVIEWS ===== */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px}
+.rev .s{color:var(--gold2);font-size:14px;margin-bottom:8px}
+.rev .t{font-size:13px;color:#555;line-height:1.5;margin-bottom:8px}
+.rev .n{font-size:13px;font-weight:600}
+.rev .verified{font-size:11px;color:var(--green);font-weight:600}
+
+/* ===== FAQ ===== */
+.faq{max-width:750px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--border);padding:16px 0}
+.faq summary{font-size:15px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq summary::after{content:'+';font-size:22px;color:#bbb;font-weight:300;transition:transform 0.2s}
+.faq details[open] summary::after{content:'−'}
+.faq details p{margin-top:10px;font-size:14px;color:#666;line-height:1.7}
+
+/* ===== FOOTER ===== */
+footer{background:var(--dark);color:#fff;padding:48px 20px 32px;text-align:center}
+footer .logo{color:#fff;margin-bottom:16px;font-size:28px}
+footer .logo i{color:var(--gold)}
+footer .links{display:flex;justify-content:center;gap:20px;margin:16px 0;flex-wrap:wrap}
+footer .links a{font-size:13px;color:#999;transition:color 0.2s}
+footer .links a:hover{color:#fff}
+footer .copy{font-size:12px;color:#666;margin-top:16px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;gap:24px}
+  .gallery{position:static}
+  .gallery .thumbs{grid-template-columns:repeat(5,1fr)}
+  .comparison,.feat-grid,.layers,.reviews{grid-template-columns:1fr}
+  nav{display:none}
+  header{padding:0 16px}
+  .trust-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announce"><div class="announce-inner">• GARANTIE À VIE — SANS CONDITIONS •&nbsp;&nbsp;&nbsp;• OFFRE DE SAISON : JUSQU'À -70% •&nbsp;&nbsp;&nbsp;• LIVRAISON GRATUITE EN FRANCE •&nbsp;&nbsp;&nbsp;• GARANTIE À VIE — SANS CONDITIONS •&nbsp;&nbsp;&nbsp;• OFFRE DE SAISON : JUSQU'À -70% •&nbsp;&nbsp;&nbsp;• LIVRAISON GRATUITE EN FRANCE •</div></div>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">L'Atelier <i>Titane</i>®</a>
+  <nav>
+    <a href="#">Accueil</a>
+    <a href="#produit">Le Produit</a>
+    <a href="#sante">Santé</a>
+    <a href="#avis">Avis</a>
+    <a href="#faq">FAQ</a>
+    <a href="#">Contact</a>
+    <a href="#">Suivi</a>
+  </nav>
+  <button class="cart-btn">🛒</button>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="produit">
+  <div class="gallery">
+    <div class="main-wrap">
+      <div class="badge-sale">-70%</div>
+      <img id="mainImg" src="images/poelle-main.png" alt="L'Atelier Titane"/>
+      <div class="play-overlay" onclick="showVideo()"><div class="play-btn"></div></div>
+    </div>
+    <div class="thumbs">
+      <img src="images/poelle-main.png" class="active" onclick="swap(this)"/>
+      <img src="images/poelle-cuisson.png" onclick="swap(this)"/>
+      <img src="images/poelle-oeuf.png" onclick="swap(this)"/>
+      <img src="images/poelle-comparatif.png" onclick="swap(this)"/>
+      <img src="images/poelle-lifestyle.png" onclick="swap(this)"/>
+      <img src="images/construction.png" onclick="swap(this)"/>
+    </div>
+  </div>
+
+  <div class="info">
+    <div class="stars">★★★★★ <span class="n">4.9/5 — 3 241 avis vérifiés</span></div>
+    <h1>Poêle en Titane Pur®<br/>| Sans PFAS</h1>
+    <p class="sub">La dernière poêle que vous achèterez. 100% titane pur grade 1. Zéro revêtement. Zéro chimique. Garantie à vie.</p>
+
+    <div class="stock">Plus que 4 poêles en stock</div>
+
+    <div class="section-label">OFFRE DE SAISON : JUSQU'À -70%</div>
+
+    <button class="offer on" onclick="selOffer(this,59.99)">
+      <div class="left"><div class="radio"></div><span>1x Poêle L'Atelier Titane®</span></div>
+      <div><span class="tag save">-50%</span> <span class="price">59,99€</span></div>
+    </button>
+    <button class="offer" onclick="selOffer(this,99.98)">
+      <div class="left"><div class="radio"></div><span>Set 2 Poêles L'Atelier Titane®</span></div>
+      <div><span class="tag save">-60%</span> <span class="price">99,98€</span></div>
+    </button>
+    <button class="offer" onclick="selOffer(this,134.97)">
+      <div class="left"><div class="radio"></div><span>Set 3 Poêles L'Atelier Titane®</span></div>
+      <div><span class="tag best">-70% MEILLEURE OFFRE</span> <span class="price">134,97€</span></div>
+    </button>
+
+    <div class="section-label">Taille</div>
+    <div class="size-row">
+      <button class="size-btn" onclick="selSize(this)">26 cm</button>
+      <button class="size-btn on" onclick="selSize(this)">28 cm</button>
+      <button class="size-btn" onclick="selSize(this)">30 cm</button>
+    </div>
+
+    <div class="price-row">
+      <span class="now" id="pNow">59,99€</span>
+      <span class="was">120,00€</span>
+      <span class="pct">Économisez 70€</span>
+    </div>
+
+    <button class="cta" onclick="alert('→ Redirection paiement')">➜ AJOUTER AU PANIER</button>
+
+    <div class="trust-grid">
+      <div><span class="ico">🚚</span>Livraison<br/>gratuite</div>
+      <div><span class="ico">🔒</span>Paiement<br/>sécurisé</div>
+      <div><span class="ico">♾️</span>Garantie<br/>à vie</div>
+      <div><span class="ico">↩️</span>30j satisfait<br/>ou remboursé</div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <div class="q">« Mes enfants mangent sainement enfin. Depuis que j'ai la L'Atelier Titane, je cuisine sans stress. Plus de revêtement qui part en lambeaux dans la nourriture. »</div>
+      <div class="a">— Sophie D.</div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO -->
+<section class="fade">
+  <h2>Regardez-la <i>en action</i></h2>
+  <p class="lead">Les œufs glissent sans huile. La viande ne colle pas. Découvrez la différence du titane pur.</p>
+  <div class="video-section">
+    <img src="images/poelle-cuisson.png" alt="Vidéo"/>
+    <div class="play"><div class="play-circle"></div><div class="play-text">▶ Regarder la vidéo (0:42)</div></div>
+  </div>
+</section>
+
+<!-- SANTÉ / SCIENCE -->
+<section id="sante" class="fade">
+  <h2>Votre poêle vous <i>empoisonne</i></h2>
+  <p class="lead">Les poêles antiadhésives classiques contiennent des substances cancérigènes. Voici ce que la science dit.</p>
+  <div class="science">
+    <h3>🔬 Ce que dit la recherche</h3>
+    <div class="stat">
+      <div class="num">98%</div>
+      <div class="txt"><strong>des Français ont des PFAS dans le sang</strong> — selon Santé Publique France (2024). Ces "polluants éternels" ne se dégradent pas et s'accumulent dans l'organisme.</div>
+    </div>
+    <div class="stat">
+      <div class="num">260°C</div>
+      <div class="txt"><strong>Température à laquelle le PTFE se décompose</strong> — Une poêle sur le feu atteint facilement 300°C. À cette température, le Teflon libère des gaz toxiques (fièvre des fumées de polymère).</div>
+    </div>
+    <div class="stat">
+      <div class="num">2025</div>
+      <div class="txt"><strong>Le Danemark interdit les poêles PTFE</strong> — Premier pays au monde à bannir les revêtements antiadhésifs à base de PFAS. D'autres pays suivent.</div>
+    </div>
+    <div class="stat">
+      <div class="num">OMS</div>
+      <div class="txt"><strong>Le CIRC classe les PFAS comme "cancérigènes probables"</strong> — L'Acide PFOA (utilisé dans le Teflon) est classé dans le groupe 2A depuis 2023.</div>
+    </div>
+    <div class="sources">Sources : Santé Publique France (2024), CIRC/OMS (2023), Agence danoise de l'environnement (2025), ANSES (2024)</div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="fade">
+  <h2>Classique vs <i>L'Atelier Titane</i></h2>
+  <div class="comparison">
+    <div class="comp bad">
+      <h3>❌ Poêle antiadhésive classique</h3>
+      <ul>
+        <li>Revêtement PTFE — libère des PFAS cancérigènes</li>
+        <li>Se raye en quelques mois → particules dans vos aliments</li>
+        <li>Durée de vie : 1-2 ans maximum</li>
+        <li>Interdit au Danemark depuis 2025</li>
+        <li>Perte de qualité progressive</li>
+        <li>Ustensiles métal interdits</li>
+      </ul>
+    </div>
+    <div class="comp good">
+      <h3>✅ L'Atelier Titane®</h3>
+      <ul>
+        <li>100% titane pur grade 1 — zéro revêtement</li>
+        <li>Inrayable — particules impossibles</li>
+        <li>Durée de vie : illimitée (garantie à vie)</li>
+        <li>Compatible tous feux + four 548°C</li>
+        <li>Conserve tous les nutriments</li>
+        <li>Ustensiles métal autorisés</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ELLE ACCROCHE -->
+<section class="fade">
+  <h2>Est-ce qu'elle <i>accroche</i> ?</h2>
+  <p class="lead">C'est la question que tout le monde pose. Et la réponse honnête : avec les bons gestes, non.</p>
+  <div class="feat-grid">
+    <div class="feat"><div class="ico">🔥</div><h4>Préchauffez</h4><p>2 minutes à feu moyen avant de cuisiner</p></div>
+    <div class="feat"><div class="ico">🧈</div><h4>Matière grasse</h4><p>Une petite noisette de beurre ou d'huile suffit</p></div>
+    <div class="feat"><div class="ico">⏳</div><h4>Patience</h4><p>Laissez les aliments se détacher naturellement</p></div>
+  </div>
+  <img src="images/poelle-oeuf.png" class="full-img" alt="Œuf sans accrocher"/>
+</section>
+
+<!-- CONSTRUCTION -->
+<section class="fade">
+  <h2>Une poêle construite pour <i>durer</i></h2>
+  <p class="lead">L'Atelier Titane n'est pas une poêle "titane" à 3%. C'est du titane pur à 100% — une construction 3 couches :</p>
+  <div class="layers">
+    <div class="layer"><div class="n">1</div><h4>Surface titane pur</h4><p>Anti-adhérente naturelle, inrayable, sans toxine</p></div>
+    <div class="layer"><div class="n">2</div><h4>Noyau aluminium</h4><p>Chaleur rapide et homogène, aucun point chaud</p></div>
+    <div class="layer"><div class="n">3</div><h4>Base inox ferritique</h4><p>Résistance maximale, compatible induction</p></div>
+  </div>
+  <img src="images/construction.png" class="full-img" alt="3 couches"/>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="fade">
+  <img src="images/certifications.png" class="full-img" alt="Certifications"/>
+</section>
+
+<!-- TAILLES -->
+<section class="fade">
+  <h2>Guide des <i>tailles</i></h2>
+  <img src="images/tailles-guide.png" class="full-img" style="max-width:500px;margin:0 auto" alt="Tailles"/>
+</section>
+
+<!-- COMPATIBILITÉ -->
+<section class="fade">
+  <h2><i>Compatibilité</i> tous feux</h2>
+  <p class="lead">L'Atelier Titane s'adapte à tous vos feux, sans exception :</p>
+  <div class="feat-grid">
+    <div class="feat"><div class="ico">⚡</div><h4>Induction</h4><p>Base magnétique intégrée</p></div>
+    <div class="feat"><div class="ico">🔥</div><h4>Gaz & électrique</h4><p>Tous types de cuisinières</p></div>
+    <div class="feat"><div class="ico">♨️</div><h4>Four 548°C</h4><p>Aucune déformation</p></div>
+    <div class="feat"><div class="ico">🔪</div><h4>Ustensiles métal</h4><p>Rien ne raye le titane</p></div>
+    <div class="feat"><div class="ico">🫧</div><h4>Lave-vaisselle</h4><p>Ou juste un coup d'éponge</p></div>
+    <div class="feat"><div class="ico">♾️</div><h4>Garantie à vie</h4><p>Sans conditions</p></div>
+  </div>
+</section>
+
+<!-- GARANTIE -->
+<section class="fade" style="background:var(--bg2);border-radius:20px;max-width:800px;padding:40px 24px">
+  <h2>Garantie & <i>Livraison</i></h2>
+  <div style="text-align:center;font-size:15px;color:#555;line-height:2.2">
+    <p>✔ <strong>Garantie à vie — sans conditions.</strong> Elle casse, on remplace. Simple.</p>
+    <p>✔ <strong>30 jours d'essai</strong> — cuisinez avec. Si elle ne devient pas votre poêle préférée, remboursement intégral.</p>
+    <p>✔ <strong>Livraison rapide</strong> — expédiée sous 24h depuis notre entrepôt européen.</p>
+    <p>✔ <strong>Support 7j/7</strong> — une question ? On répond sous 24h.</p>
+  </div>
+</section>
+
+<!-- AVIS -->
+<section id="avis" class="fade">
+  <h2>Ce que nos clients <i>disent</i></h2>
+  <p class="lead">Plus de 3 000 clients satisfaits. Lisez leurs avis :</p>
+  <div class="reviews">
+    <div class="rev">
+      <div class="s">★★★★★</div>
+      <div class="t">« Incroyable ! Les œufs glissent sans huile. Je ne retournerai jamais aux poêles antiadhésives classiques. La qualité est au rendez-vous. »</div>
+      <div class="n">— Marie L.</div>
+      <div class="verified">✓ Achat vérifié</div>
+    </div>
+    <div class="rev">
+      <div class="s">★★★★★</div>
+      <div class="t">« Enfin une poêle qui dure. J'ai jeté mes 3 anciennes poêles. Celle-ci fait tout : crêpes, viande, poissons. Un investissement. »</div>
+      <div class="n">— Thomas R.</div>
+      <div class="verified">✓ Achat vérifié</div>
+    </div>
+    <div class="rev">
+      <div class="s">★★★★★</div>
+      <div class="t">« Ma femme est contente, les enfants mangent sain. Le rapport qualité prix est imbattable. On a pris le set de 3. »</div>
+      <div class="n">— Julien P.</div>
+      <div class="verified">✓ Achat vérifié</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="fade">
+  <h2>Questions <i>fréquentes</i></h2>
+  <div class="faq">
+    <details><summary>Qu'est-ce que le titane pur et pourquoi c'est mieux ?</summary><p>Le titane grade 1 est le même métal utilisé dans les implants chirurgicaux. Il est biocompatible, résiste à la corrosion, et ne libère aucun produit chimique dans vos aliments, même à haute température. Contrairement au Teflon qui se dégrade avec le temps, le titane reste intact toute votre vie.</p></details>
+    <details><summary>Ma poêle antiadhésive m'empoisonne vraiment ?</summary><p>Les poêles antiadhésives classiques contiennent du PTFE (Teflon), un plastique fluoré de la famille des PFAS. À partir de 260°C, le PTFE se décompose et libère des particules et gaz toxiques. Les PFAS sont classés "cancérigènes probables" par le CIRC (OMS).</p></details>
+    <details><summary>Cuisson vraiment sans huile ?</summary><p>Oui. La texture micro-miel crée un effet lotus naturel. Après rodage (3-4 utilisations avec un peu d'huile), l'effet antiadhésif est optimal. Les œufs, les crêpes, le poisson — tout cuit sans huile ni beurre.</p></details>
+    <details><summary>Compatible avec mon induction ?</summary><p>Oui, totalement. Le titane est magnétique et fonctionne sur tous les types de feux : induction, gaz, vitrocéramique, et même le four jusqu'à 548°C.</p></details>
+    <details><summary>Quelle taille choisir ?</summary><p><strong>26cm</strong> : 1-2 personnes. <strong>28cm</strong> : 2-3 personnes (le polyvalent). <strong>30cm</strong> : familles ou grands plats.</p></details>
+    <details><summary>Comment fonctionne la garantie à vie ?</summary><p>Si votre poêle se déforme, perd ses propriétés, ou présente un défaut, contactez-nous. On vous en envoie une neuve. Gratuitement. Pas de questions.</p></details>
+    <details><summary>Délai de livraison ?</summary><p>Expédition sous 24-48h depuis notre entrepôt européen. 3-5 jours ouvrés en France métropolitaine. Gratuite.</p></details>
+    <details><summary>Politique de retour ?</summary><p>30 jours satisfait ou remboursé. Si la poêle ne vous convient pas, renvoyez-la et on vous rembourse intégralement.</p></details>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">L'Atelier <i>Titane</i>®</div>
+  <div class="links">
+    <a href="#">CGV</a>
+    <a href="#">Politique de retour</a>
+    <a href="#">Mentions légales</a>
+    <a href="#">Politique de confidentialité</a>
+    <a href="#">Contact</a>
+    <a href="#">Suivi de commande</a>
+  </div>
+  <div class="copy">© 2026 L'Atelier Titane — Tous droits réservés. Société enregistrée en France.</div>
+</footer>
+
+<script>
+// Gallery swap
+function swap(el){
+  document.getElementById('mainImg').src=el.src;
+  document.querySelectorAll('.thumbs img').forEach(i=>i.classList.remove('active'));
+  el.classList.add('active');
+}
+// Offer select
+function selOffer(el,p){
+  document.querySelectorAll('.offer').forEach(o=>o.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('pNow').textContent=p.toFixed(2).replace('.',',')+'€';
+}
+// Size select
+function selSize(el){
+  document.querySelectorAll('.size-btn').forEach(s=>s.classList.remove('on'));
+  el.classList.add('on');
+}
+// Video placeholder
+function showVideo(){alert('→ Vidéo produit (à remplacer par vraie vidéo)')}
+// Scroll fade-in
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:0.1});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
